@@ -66,17 +66,24 @@ function renderCharacter() {
 let onboardingIndex = 0;
 
 function startApp() {
-    let welcome = document.getElementById('welcome');
-    welcome.classList.add('leaving');
-    setTimeout(() => {
+    const welcome = document.getElementById('welcome');
+    if (welcome.classList.contains('leaving')) return;
+    const page = document.getElementById('onboarding');
+    onboardingIndex = 0;
+    renderOnboarding();
+    page.classList.add('visible');
+    page.setAttribute('aria-hidden', 'false');
+
+    const hideWelcome = () => {
         welcome.style.display = 'none';
         welcome.classList.remove('leaving');
-        let page = document.getElementById('onboarding');
-        page.classList.add('visible');
-        page.setAttribute('aria-hidden', 'false');
-        onboardingIndex = 0;
-        renderOnboarding()
-    }, 700)
+    };
+    if (motionReductionEnabled()) {
+        hideWelcome();
+        return;
+    }
+    welcome.classList.add('leaving');
+    setTimeout(hideWelcome, 650);
 }
 
 function renderOnboarding() {

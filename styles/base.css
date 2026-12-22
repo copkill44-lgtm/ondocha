@@ -819,7 +819,9 @@ button {
 }
 
 .welcome.leaving {
-    animation: welcomeOut .7s ease-in-out both
+    z-index: 26;
+    pointer-events: none;
+    animation: welcomeOut .65s ease-in-out both
 }
 
 @keyframes slideOutLeft {
