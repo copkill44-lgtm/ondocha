@@ -29,10 +29,24 @@ function emailAuthError(error) {
     return messages[error?.code] || '요청을 완료하지 못했어요. 연결을 확인하고 다시 시도해 주세요.';
 }
 
-function openEmailAuth(view = 'loginView') {
+let resetFromSettings = false;
+
+function backFromPasswordReset() {
+    if (authActionBusy) return;
+    if (!resetFromSettings || !currentAuthUser) {
+        showAccountView('loginView');
+        return;
+    }
+    leaveEmailAuth();
+    openMyPage();
+    showSettingsPanel('privacy');
+}
+
+function openEmailAuth(view = 'loginView', fromSettings = false) {
+    resetFromSettings = fromSettings;
     const flow = document.getElementById('accountFlow');
     if (!flow.classList.contains('visible')) {
-        authReturnToApp = document.getElementById('app').style.display !== 'none';
+        authReturnToApp = fromSettings || document.getElementById('app').style.display !== 'none';
     }
     for (const id of ['welcome', 'onboarding', 'characterSetup', 'characterPraise']) {
         const screen = document.getElementById(id);
