@@ -350,7 +350,7 @@ function syncShoeColorControls(group) {
 const outerColorPalette = {...shoeColorPalette, ...clothingColorPalette};
 function syncOuterColorControls(group) {
     const panel = $('outerColorSettings');
-    panel.hidden = group !== 'topCategory';
+    panel.hidden = group !== 'topCategory' || !outerwearSelection();
     if (panel.hidden) return;
     const custom = panel.querySelector('.shoe-color-custom');
     if (!panel.querySelector('[data-preset]')) {
@@ -706,6 +706,7 @@ document.getElementById("categoryModal").addEventListener("change", event => {
             if (input !== event.target) input.checked = false;
         });
     }
+    if (event.target.name === 'outerCategory') syncOuterColorControls(group);
     let labels = {
             topCategory: "topCategoryValue",
             category: "categoryValue",
