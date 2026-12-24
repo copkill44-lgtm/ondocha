@@ -76,3 +76,31 @@
 [data-settings-panel] .mypage-settings details:last-child { border-bottom: 0; }
 [data-settings-panel] summary { cursor: pointer; }
 [data-settings-panel] .mypage-account { margin: 16px 0 0; }
+
+#studentTrial:not([hidden]) {
+    position:fixed;
+    top:max(8px, env(safe-area-inset-top));
+    right:max(10px, env(safe-area-inset-right));
+    z-index:10000;
+    display:grid;
+    gap:3px;
+    padding:5px;
+    text-align:center;
+    background:#fff;
+    border:1px solid #dce8f6;
+    border-radius:16px;
+    box-shadow:0 4px 16px #345b8a24;
+}
+#trialRemaining { font:700 19px/1.2 system-ui; font-variant-numeric:tabular-nums; color:#315b93 }
+#studentTrial button { padding:6px 12px; border:0; border-radius:11px; background:#eaf3ff; color:#315b93; font-size:12px; font-weight:700; cursor:pointer }
+#studentTrial button:hover { background:#d8eaff }
+@media (max-width:1260px) {
+    body:has(#studentTrial:not([hidden])) #app > .top { padding-right:120px }
+    body:has(#studentTrial:not([hidden])) #characterSetup .wizard-head { padding-right:100px }
+}
+@media (max-width:760px) {
+    body:has(#studentTrial:not([hidden])) #app > .top { padding:8px 8px 0; gap:4px }
+    body:has(#studentTrial:not([hidden])) #app .top .brand { margin-right:104px; flex:1 0 calc(100% - 104px) }
+    body:has(#studentTrial:not([hidden])) #app .top .account-area { margin-right:104px }
+    body:has(#studentTrial:not([hidden])) #app .top .tour-replay { margin-right:auto }
+}

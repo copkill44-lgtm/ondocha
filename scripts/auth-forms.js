@@ -136,7 +136,7 @@ async function startStudentTrial() {
         if (existing.error) throw existing.error;
         let user = existing.data.session?.user;
         if (!user) {
-            if (!confirm(accountText('학생체험용 계정은 로그아웃하거나 브라우저 데이터를 지우면 다시 접속할 수 없어요. 체험을 시작할까요?', 'Logging out or clearing browser data ends access to this trial account. Start the trial?'))) return;
+            if (!confirm(accountText('체험 시간은 5분이에요. 시간이 끝나면 자동으로 로그아웃되고 같은 계정으로 돌아올 수 없어요. 시작할까요?', 'This trial lasts 5 minutes. You will be signed out automatically and cannot return to this account. Start now?'))) return;
             const {data, error} = await supabaseClient.auth.signInAnonymously({
                 options: {data: {nickname: '학생체험용'}}
             });

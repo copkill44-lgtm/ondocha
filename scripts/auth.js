@@ -106,7 +106,74 @@ function restoreAccountState() {
     document.getElementById('outfits').replaceChildren();
 }
 
+const STUDENT_TRIAL_MS = 5 * 60 * 1000;
+let studentTrial = null;
+let endingTrial = false;
+
+function updateTrialClock() {
+    if (!studentTrial || endingTrial) return;
+    const seconds = Math.max(0, Math.ceil((studentTrial.deadline - Date.now()) / 1000));
+    const clock = document.getElementById('trialRemaining');
+    clock.textContent = [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+    if (!seconds) return endStudentTrial();
+}
+
+function syncStudentTrial(user) {
+    if (studentTrial) clearInterval(studentTrial.interval);
+    studentTrial = null;
+    const panel = document.getElementById('studentTrial');
+    panel.hidden = !user?.is_anonymous;
+    if (panel.hidden) return;
+    const created = Date.parse(user.created_at);
+    studentTrial = {
+        id: user.id,
+        deadline: Number.isFinite(created) ? created + STUDENT_TRIAL_MS : 0,
+        interval: setInterval(updateTrialClock, 1000)
+    };
+    return updateTrialClock();
+}
+
+window.addEventListener('pageshow', updateTrialClock);
+window.addEventListener('visibilitychange', updateTrialClock);
+
+async function endStudentTrial() {
+    if (!studentTrial || endingTrial) return;
+    endingTrial = true;
+    authActionBusy = true;
+    const id = studentTrial.id;
+    clearInterval(studentTrial.interval);
+    clearTimeout(cloudSaveTimer);
+    authDataReady = false;
+    processingAuthId = null;
+    document.body.inert = true;
+    document.documentElement.classList.add('auth-checking');
+    // A disconnected device must still leave the trial and clear its local session.
+    try {
+        await Promise.race([
+            supabaseClient.auth.signOut({scope:'local'}),
+            new Promise(resolve => setTimeout(resolve, 3000))
+        ]);
+    } catch {}
+    const key = supabaseClient.auth.storageKey;
+    if (key) {
+        try {
+            if (JSON.parse(localStorage.getItem(key))?.user?.id === id) localStorage.removeItem(key);
+        } catch {}
+    }
+    if (localStorage.getItem('codini-data-owner') === id) {
+        CLOUD_DATA_KEYS.forEach(key => localStorage.removeItem(key));
+        localStorage.removeItem('codini-data-owner');
+    }
+    const start = new URL(location.href);
+    start.search = '';
+    start.hash = '';
+    location.replace(start.href);
+}
+
 function processAuthUser(user) {
+    if (endingTrial) return Promise.resolve();
+    const expired = syncStudentTrial(user);
+    if (expired) return expired;
     if (user && processingAuthId === user.id && authSyncPromise) return authSyncPromise;
     processingAuthId = user?.id || null;
     authSyncPromise = synchronizeAuthUser(user);
@@ -132,7 +199,7 @@ async function synchronizeAuthUser(user) {
     }
     if (accountWithdrawalBusy) return;
     const { data: accountState, error: accountError } = await supabaseClient.rpc('restore_withdrawn_account');
-    if (processingAuthId !== user.id) return;
+    if (endingTrial || processingAuthId !== user.id) return;
     if (accountError) throw accountError;
     if (accountState === 'expired') {
         await supabaseClient.auth.signOut({ scope: 'local' });
