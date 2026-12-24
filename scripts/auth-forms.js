@@ -124,6 +124,41 @@ async function runEmailAuth(event, messageId, operation) {
     }
 }
 
+async function startStudentTrial() {
+    if (authActionBusy) return;
+    const buttons = document.querySelectorAll('.login-actions button');
+    authActionBusy = true;
+    buttons.forEach(button => button.disabled = true);
+    try {
+        await authInitialization;
+        if (!supabaseClient) throw new Error('Auth unavailable');
+        const existing = await supabaseClient.auth.getSession();
+        if (existing.error) throw existing.error;
+        let user = existing.data.session?.user;
+        if (!user) {
+            if (!confirm(accountText('학생체험용 계정은 로그아웃하거나 브라우저 데이터를 지우면 다시 접속할 수 없어요. 체험을 시작할까요?', 'Logging out or clearing browser data ends access to this trial account. Start the trial?'))) return;
+            const {data, error} = await supabaseClient.auth.signInAnonymously({
+                options: {data: {nickname: '학생체험용'}}
+            });
+            if (error) throw error;
+            user = data.session?.user;
+        }
+        if (!user) throw new Error('Missing trial session');
+        await processAuthUser(user);
+        finishEmailAuth();
+    } catch (error) {
+        if (error.code === 'anonymous_provider_disabled' || /anonymous.*disabled/i.test(error.message)) {
+            showAccountView('loginView');
+            setAuthMessage('loginMessage', accountText('학생체험용 로그인이 아직 활성화되지 않았어요. 기존 계정으로 로그인할 수 있어요.', 'Student trials are not enabled yet. You can sign in with an existing account.'));
+        } else {
+            alert(accountText('학생체험용 계정에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not connect to the student trial. Please try again later.'));
+        }
+    } finally {
+        authActionBusy = false;
+        buttons.forEach(button => button.disabled = false);
+    }
+}
+
 function submitEmailLogin(event) {
     return runEmailAuth(event, 'loginMessage', async () => {
         const {

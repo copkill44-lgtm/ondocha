@@ -36,6 +36,7 @@ const UI_TRANSLATIONS = Object.fromEntries(`
 다음|Next
 로그인|Log in
 회원가입|Sign up
+학생체험용|Student trial
 로그인 없이 둘러보기|Continue as guest
 ‹ 이전|‹ Back
 다시 만나서 반가워요|Welcome back
