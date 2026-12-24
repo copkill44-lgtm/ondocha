@@ -39,6 +39,20 @@ async function fetchAiRecommendations() {
         return parseAiOutfits(result.reply,input);
     } finally { clearTimeout(timer); }
 }
+function outfitStyleTitle(top, bottom) {
+    if (bottom.includes('원피스')) return '원피스룩';
+    if (top.endsWith('셔츠') && !top.endsWith('티셔츠')) {
+        if (/데님|청바지/.test(bottom)) return '셔츠 데님룩';
+        if (/치마|스커트/.test(bottom)) return '셔츠 스커트룩';
+        return '깔끔한 셔츠룩';
+    }
+    if (/데님|청바지/.test(bottom)) return '캐주얼 데님룩';
+    if (/치마|스커트/.test(bottom)) return '산뜻한 스커트룩';
+    if (/조거|스포츠/.test(bottom)) return '스포티 캐주얼룩';
+    if (bottom.includes('와이드')) return '와이드 팬츠룩';
+    return '캐주얼 데일리룩';
+}
+
 function generateRecommendations(aiRecommendations) {
     const input = recommendationInput();
     const feel = input.feel, time = input.time, place = input.place, occasion = input.occasion;
@@ -83,7 +97,7 @@ function generateRecommendations(aiRecommendations) {
                 '스니커즈': '👟',
                 '샌들': '🩴'
             };
-        looks = recommendations.map((item, i) => {
+        looks = recommendations.map(item => {
             let top = String(item.top || '상의'),
                 bottomName = String(item.bottom || '하의'),
                 shoeName = String(item.shoes || '운동화'),
@@ -97,7 +111,7 @@ function generateRecommendations(aiRecommendations) {
                 bottom: [bottomName, dress ? '' : bottomIcons[bottomIcon] || '👖'],
                 shoes: [shoeName, shoeIcons[shoeIcon] || '👟'],
                 accessory: String(item.accessory || ''),
-                aiTitle: String(item.title || ['포근한 데일리', '산뜻한 외출', '약속 코디', '포인트 룩'][i])
+                aiTitle: outfitStyleTitle(top, bottomName)
             }
         })
     }
@@ -123,7 +137,7 @@ function generateRecommendations(aiRecommendations) {
     });
     previousRecommendationTops = looks.map(look => look.top[0]);
     $('suggestCopy').textContent = (usedAI ? 'AI가 날씨와 선택 조건을 반영했어요. ' : '날씨와 선택 조건에 맞춘 기본 추천이에요. ') + (weatherTemp === null ? '' : city + ' ' + weatherTemp + '°C · ') + feel + ' · ' + time + ' · ' + place + ' · ' + occasion;
-    $('outfits').innerHTML = looks.map((x, i) => '<article class="look"><div class="look-title">' + escapeCalendarText(x.aiTitle || ['포근한 데일리', '산뜻한 외출', '약속 코디', '포인트 룩'][i]) + '</div><div class="stage" style="--bg:' + ['#fff0f2', '#f3efff', '#eaf7f0', '#fff4df'][i] + '"><div class="look-avatar custom-look-avatar">' + avatarClothesMarkup(x, i) + '</div></div><div class="look-items">' + (x.onepiece ? '<strong>' + escapeCalendarText(x.onepiece[0]) + '</strong>' : '상의 <strong>' + escapeCalendarText(x.top[0]) + '</strong><br>하의 <strong>' + escapeCalendarText(x.bottom[0]) + '</strong>') + (x.outerwear ? '<br>겉옷 <strong>' + escapeCalendarText((x.outerwearColorName ? x.outerwearColorName + ' ' : '') + x.outerwear) + '</strong>' : '') + (x.accessory ? '<br>액세서리 <strong>' + escapeCalendarText(x.accessory) + '</strong>' : '') + '<br>신발 <strong>' + escapeCalendarText((x.shoeColorName ? x.shoeColorName + ' ' : '') + x.shoes[0]) + '</strong>' + (x.reason ? '<br>' + escapeCalendarText(x.reason) : '') + '</div></article>').join('');
+    $('outfits').innerHTML = looks.map((x, i) => '<article class="look"><div class="look-title">' + escapeCalendarText(x.aiTitle) + '</div><div class="stage" style="--bg:' + ['#fff0f2', '#f3efff', '#eaf7f0', '#fff4df'][i] + '"><div class="look-avatar custom-look-avatar">' + avatarClothesMarkup(x, i) + '</div></div><div class="look-items">' + (x.onepiece ? '<strong>' + escapeCalendarText(x.onepiece[0]) + '</strong>' : '상의 <strong>' + escapeCalendarText(x.top[0]) + '</strong><br>하의 <strong>' + escapeCalendarText(x.bottom[0]) + '</strong>') + (x.outerwear ? '<br>겉옷 <strong>' + escapeCalendarText((x.outerwearColorName ? x.outerwearColorName + ' ' : '') + x.outerwear) + '</strong>' : '') + (x.accessory ? '<br>액세서리 <strong>' + escapeCalendarText(x.accessory) + '</strong>' : '') + '<br>신발 <strong>' + escapeCalendarText((x.shoeColorName ? x.shoeColorName + ' ' : '') + x.shoes[0]) + '</strong>' + (x.reason ? '<br>' + escapeCalendarText(x.reason) : '') + '</div></article>').join('');
     mountOutfitImageControls();
 
     resetOutfitCards();

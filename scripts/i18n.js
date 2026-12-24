@@ -104,7 +104,20 @@ STEP 1 · 나만의 캐릭터|STEP 1 · Your character
 위치 확인 중|Finding your location
 오늘 뭐 입을까?|What should I wear today?
 원하는 체감온도와 약속을 고르면 날씨에 맞춰 코디를 입혀볼게요.|Tell us how you feel and where you're going for weather-aware outfit ideas.
-오늘 체감온도는 어느 단계인가요?|How does the weather feel to you?
+평소 추위와 더위 중 어느 쪽을 더 많이 타나요?|Are you usually more sensitive to cold or heat?
+추위를 조금 타요|A little sensitive to cold
+보통이에요|About average
+더위를 조금 타요|A little sensitive to heat
+추위를 많이 타시는군요! 겹쳐 입기 좋은 포근한 코디를 고려해 볼게요.|You feel cold easily! We’ll look for cozy layers.
+추위를 조금 타시는군요! 따뜻한 코디를 고려해 볼게요.|You feel a little chilly! We’ll suggest something warm.
+추위와 더위를 비슷하게 타시는군요! 오늘 날씨에 맞춰 코디를 골라 볼게요.|You feel cold and heat equally! We’ll dress you for today’s weather.
+더위를 조금 타시는군요! 가볍고 산뜻한 코디를 고려해 볼게요.|You run a little warm! We’ll suggest something light.
+더위를 많이 타시는군요! 바람이 잘 통하는 시원한 코디를 고려해 볼게요.|You feel hot easily! We’ll look for cool, breathable outfits.
+1단계|Level 1
+2단계|Level 2
+3단계|Level 3
+4단계|Level 4
+5단계|Level 5
 체감온도|Feels like
 추위를 많이 타요|I feel cold easily
 더위를 많이 타요|I feel hot easily
@@ -306,8 +319,15 @@ STEP 1 · 나만의 캐릭터|STEP 1 · Your character
 플랫 슈즈|Flats
 단정한 운동화|Smart sneakers
 샌들|Sandals
-가볍게 나서는 날|An easy outing
-단정한 외출|A polished look
+캐주얼 데일리룩|Everyday casual
+깔끔한 셔츠룩|Crisp shirt look
+셔츠 데님룩|Shirt and denim
+셔츠 스커트룩|Shirt and skirt
+캐주얼 데님룩|Casual denim
+산뜻한 스커트룩|Breezy skirt look
+스포티 캐주얼룩|Sporty casual
+와이드 팬츠룩|Wide-leg look
+원피스룩|Dress look
 편안한 하루|Everyday comfort
 기분 전환 코디|A fresh look
 오늘의 데일리|Today's casual look
@@ -329,6 +349,8 @@ AI가 날씨와 선택 조건을 반영했어요.|AI considered your weather and
 등록|Post
 첫 댓글을 남겨 보세요.|Be the first to comment.
 댓글을 불러오고 있어요…|Loading comments…
+코디니 숨기기|Hide Codini
+설정 → 화면에서 코디니를 다시 표시할 수 있어요.|Show Codini again in Settings → Display.
 코디니와 이야기하기|Chat with Codini
 나의 AI 코디 친구|Your AI style friend
 코디니에게 물어봐요|Ask Codini

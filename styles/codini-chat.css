@@ -4,6 +4,8 @@
 .codini-chat-launcher{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;cursor:pointer}
 .codini-chat-launcher img{display:block;width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 9px #648bb433)}
 .codini-chat-launcher>span{padding:10px 14px;border:1px solid #dce8f6;border-radius:15px;background:#fff;color:#688ab4;font-size:12px;box-shadow:0 4px 18px #5a7ea214}
+.codini-chat-hide{position:absolute;right:-6px;top:-8px;width:28px;height:28px;padding:0;border:1px solid #dce8f6;border-radius:50%;background:white;color:#58769c;font:18px/1 sans-serif;cursor:pointer;box-shadow:0 2px 8px #345b8a16}
+.codini-chat-hide:hover{background:#edf5ff}
 .codini-chat-panel{position:absolute;right:0;bottom:90px;width:360px;height:min(530px,calc(100dvh - 140px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #d8e6f7;border-radius:22px;background:#fbfdff;box-shadow:0 16px 60px #345b8a26}
 .codini-chat-head{display:flex;align-items:center;gap:10px;padding:16px;background:#edf5ff;border-bottom:1px solid #e2edf9;color:#4f739e}
 .codini-chat-head>div{flex:1}.codini-chat-head strong{display:block;font-size:14px}.codini-chat-head span{display:block;font-size:10px;color:#8b9fb9;margin-top:4px}

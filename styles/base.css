@@ -1463,7 +1463,7 @@ button {
     border-bottom: 1px solid #e3eaf2;
     border-radius: 0;
 }
-#app .top .brand { font-size: 26px; white-space: nowrap; }
+#app .top .brand { display: inline-flex; align-items: center; gap: 5px; line-height: 1; font-size: 26px; white-space: nowrap; }
 #app .top .nav {
     display: flex;
     justify-content: flex-start;
@@ -1503,7 +1503,14 @@ button {
     #app .top .today { display: none; }
 }
 @media (max-width: 760px) {
-    #app .top { padding: 12px 14px 0; gap: 8px 12px; }
+    html { scroll-padding-top: 110px; }
+    #app .top {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding: 12px 14px 0;
+        gap: 8px 12px;
+    }
     #app .top .brand { margin-right: auto; font-size: 22px; }
     #app .top .tour-replay { order: 1; }
     #app .top .account-area { order: 2; }

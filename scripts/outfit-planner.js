@@ -71,7 +71,6 @@ function localOutfitRecommendations(input) {
     const bottoms = shuffledChoices(catalog.bottoms);
     const shoes = shuffledChoices(catalog.shoes);
     return Array.from({length:4}, (_, i) => ({
-        title: ['가볍게 나서는 날','단정한 외출','편안한 하루','기분 전환 코디'][i],
         top: tops[i % tops.length], bottom: bottoms[i % bottoms.length], shoes: shoes[i % shoes.length],
         accessory: input.accessory === '액세서리 추천받기' ? ['가방','모자','목걸이','시계'][i] : input.accessory === '없음' ? '' : input.accessory
     }));
@@ -85,7 +84,7 @@ function parseAiOutfits(reply, input) {
     if (!Array.isArray(items) || items.length !== 4) throw Error('AI 코디 네 가지가 필요해요.');
     const result = items.map((item,i) => {
         if (!item || !catalog.tops.includes(item.t) || !catalog.bottoms.includes(item.b) || !catalog.shoes.includes(item.s) || typeof item.r !== 'string' || !item.r.trim() || item.r.length > 120) throw Error('선택 조건과 다른 AI 추천이에요.');
-        return {title:['오늘의 데일리','산뜻한 외출','단정한 조합','포인트 코디'][i],top:item.t,bottom:item.b,shoes:item.s,reason:item.r,accessory:input.accessory === '액세서리 추천받기' ? ['가방','모자','목걸이','시계'][i] : input.accessory === '없음' ? '' : input.accessory};
+        return {top:item.t,bottom:item.b,shoes:item.s,reason:item.r,accessory:input.accessory === '액세서리 추천받기' ? ['가방','모자','목걸이','시계'][i] : input.accessory === '없음' ? '' : input.accessory};
     });
     return result;
 }

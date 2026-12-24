@@ -13,6 +13,14 @@ function accessoryShoesSelection() { return selectedClothingValues('accessoryCat
 function outfitAccessorySelectionText() { return selectedClothingValues('accessoryCategory').filter(name => !isAccessoryShoe(name)).join(' · ') || '없음'; }
 
 
+const feelHints = [
+    "추위를 많이 타시는군요! 겹쳐 입기 좋은 포근한 코디를 고려해 볼게요.",
+    "추위를 조금 타시는군요! 따뜻한 코디를 고려해 볼게요.",
+    "추위와 더위를 비슷하게 타시는군요! 오늘 날씨에 맞춰 코디를 골라 볼게요.",
+    "더위를 조금 타시는군요! 가볍고 산뜻한 코디를 고려해 볼게요.",
+    "더위를 많이 타시는군요! 바람이 잘 통하는 시원한 코디를 고려해 볼게요."
+];
+
 function updateFeelFromSlider() {
     let values = ['매우 추워요', '쌀쌀해요', '괜찮아요', '따뜻해요', '더워요'],
         tones = ['#6fa5ed', '#9ec9e9', '#b7c9af', '#f3b679', '#f18b8f'],
@@ -21,12 +29,21 @@ function updateFeelFromSlider() {
         index = Math.round(position),
         value = values[index];
     document.querySelectorAll('input[name="feel"]').forEach(input => input.checked = input.value === value);
-    let label = $('feelLabel');
-    label.textContent = String(index + 1);
-    let tone = tones[index];
-    slider.style.setProperty('--feel-tone', tone);
-    label.style.setProperty('--feel-tone', tone);
-    slider.parentElement.querySelectorAll('.feel-ticks span').forEach((tick, i) => tick.classList.toggle('active', i === index));
+    slider.parentElement.style.setProperty('--feel-tone', tones[index]);
+    const buttons = slider.parentElement.querySelectorAll('.feel-ticks button');
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    const selected = buttons[index];
+    slider.setAttribute('aria-valuetext', selected.querySelector('b').textContent + ' ' + selected.querySelector('span').textContent);
+    const hint = $('feelHint');
+    if (hint.dataset.level !== String(index)) {
+        hint.dataset.level = index;
+        hint.textContent = feelHints[index];
+    }
+}
+
+function selectFeelLevel(index) {
+    $('feelSlider').value = index;
+    updateFeelFromSlider();
 }
 
 function selectedClothingValues(group) {

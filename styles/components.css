@@ -286,34 +286,15 @@
         }
 
         .feel-range {
+            min-width: 0;
             display: grid;
             grid-template-columns: 1fr;
             gap: 8px
         }
 
-        .feel-current {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            font-weight: 800;
-            color: #737c8c
-        }
-
-        .feel-current strong {
-            display: grid;
-            place-items: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: color-mix(in srgb, var(--feel-tone, #84bde7) 18%, white);
-            color: var(--feel-tone, #84bde7);
-            font-size: 17px;
-            transition: background-color .25s ease, color .25s ease, transform .25s cubic-bezier(.2, .8, .2, 1)
-        }
-
         .feel-slider {
-            width: 100%;
+            width: calc(80% + 25px);
+            justify-self: center;
             height: 10px;
             margin: 7px 0 0;
             appearance: none;
@@ -367,21 +348,39 @@
             font-weight: 800
         }
 
-        .feel-ticks span {
-            transition: color .2s ease, transform .2s ease
+        .feel-ticks button {
+            display: grid;
+            grid-template-rows: auto auto 1fr;
+            min-width: 0;
+            border: none;
+            padding: 0;
+            background: transparent;
+            color: #48546b;
+            font: inherit;
+            cursor: pointer;
+            transition: background-color .2s ease;
+            border-radius: 10px
         }
 
-        .feel-ticks span.active {
-            color: var(--feel-tone);
-            transform: translateY(-1px)
+        .feel-ticks button:is(:hover, [aria-pressed="true"]) {
+            background: color-mix(in srgb, var(--feel-tone) 20%, white)
         }
 
-        .feel-end-labels {
-            display: flex;
-            justify-content: space-between;
-            color: #9a9eaa;
-            font-size: 10px;
-            margin-top: -3px
+        .feel-ticks b, .feel-ticks span { padding: 7px 2px }
+        .feel-ticks span { font-weight: 500; word-break: keep-all; text-wrap: balance }
+        .feel-ticks i {
+            font: normal 20px/1.6 sans-serif;
+            border-block: 1px solid #e7ebf1
+        }
+        .feel-ticks [aria-pressed="true"] span { font-weight: 800 }
+        #feelHint {
+            margin-top: 6px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #737e93;
+            word-break: keep-all;
+            text-wrap: balance
         }
 
         .feel-inputs {

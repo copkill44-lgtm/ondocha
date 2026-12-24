@@ -118,9 +118,26 @@ function mountCodiniChat(){
  document.getElementById('codiniChatLogin').onclick=()=>{toggleCodiniChat(false);openEmailAuth('loginView');};
  root.querySelectorAll('.codini-chat-suggestions button').forEach(button=>button.onclick=()=>{document.getElementById('codiniChatInput').value=button.textContent;document.getElementById('codiniChatInput').focus();});
  root.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.getElementById('codiniChatPanel').hidden){event.preventDefault();toggleCodiniChat(false);}});
+ const preference=document.getElementById('hideCodini');
+ const key='codini-chat-hidden';
+ try { preference.checked=localStorage.getItem(key)==='1'; } catch {}
+ const hide=chatNode('button','codini-chat-hide','×');
+ hide.type='button';
+ hide.title='코디니 숨기기';
+ hide.setAttribute('aria-label',hide.title);
+ root.append(hide);
+ preference.onchange=()=>{
+  if(preference.checked && !document.getElementById('codiniChatPanel').hidden)toggleCodiniChat(false);
+  try { localStorage.setItem(key,preference.checked?'1':'0'); } catch {}
+  visibility();
+ };
+ hide.onclick=()=>{
+  preference.click();
+  toast('설정 → 화면에서 코디니를 다시 표시할 수 있어요.');
+ };
  const visibility=()=>{
   const overlays=['welcome','onboarding','accountFlow','characterSetup','characterPraise'];
-  root.hidden=getComputedStyle(document.getElementById('app')).display==='none'||overlays.some(id=>{const n=document.getElementById(id);return n&&getComputedStyle(n).display!=='none'&&n.getAttribute('aria-hidden')!=='true';});
+  root.hidden=preference.checked||getComputedStyle(document.getElementById('app')).display==='none'||overlays.some(id=>{const n=document.getElementById(id);return n&&getComputedStyle(n).display!=='none'&&n.getAttribute('aria-hidden')!=='true';});
  };
  const observer=new MutationObserver(visibility);
  ['app','welcome','onboarding','accountFlow','characterSetup','characterPraise'].forEach(id=>{const n=document.getElementById(id);if(n)observer.observe(n,{attributes:true,attributeFilter:['style','class','aria-hidden']});});

@@ -134,6 +134,14 @@
         }
 .look-avatar.custom-look-avatar,
 .saved-stage .look-avatar.custom-look-avatar { width: 120px; height: 240px; background-image: none !important; overflow: visible; }
+#suggest .stage {
+    grid-template-columns: minmax(0, 1fr);
+}
+#suggest .stage .custom-look-avatar {
+    width: min(100%, 120px);
+    height: auto;
+    aspect-ratio: 1 / 2;
+}
 .look-avatar.custom-look-avatar svg { display: block; width: 100%; height: 100%; }
 .top { flex-wrap: wrap; row-gap: 12px; }
 .nav { flex-wrap: nowrap; }
@@ -187,6 +195,7 @@
 /* Illustrated character wardrobe. */
 #characterSetup .character-customization[hidden] { display: none; }
 #characterSetup .character-wizard {
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
     width: min(680px, 100%); height: min(920px, calc(100dvh - 32px));
     padding: 22px; gap: 12px; overflow: auto; background: #f8fbff;
     border: 1px solid #dce7f5;
@@ -257,7 +266,7 @@
 }
 
 #characterSetup .character-wizard, #characterSetup .wizard-grid, #characterSetup .character-preview-card { min-width: 0; }
-#characterSetup .wizard-grid { grid-template-columns: minmax(0, 1fr); }
+#characterSetup .wizard-grid { grid-template-columns: minmax(0, 1fr); min-height: min-content; }
 #characterSetup .character-preview-card { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #edf5ff 65%, #dfedfa 100%) !important; }
 
 /* Reserve two rows for every category so switching tabs never moves the preview. */

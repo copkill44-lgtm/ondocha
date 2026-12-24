@@ -9,17 +9,17 @@
     <title>오늘의 코디 온도차</title>
     <script src="scripts/motion-settings.js?v=20261110-1"></script>
     <script>document.documentElement.classList.add('auth-checking');</script>
-    <link rel="stylesheet" href="styles/base.css?v=20261127-welcome-fade-4">
-    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/base.css?v=20261224-align">
+    <link rel="stylesheet" href="styles/components.css?v=20261224-feel">
     <link rel="stylesheet" href="styles/onboarding.css?v=20261127-login-button-fit-1">
-    <link rel="stylesheet" href="styles/character.css?v=20261112-gender-1">
+    <link rel="stylesheet" href="styles/character.css?v=20261224-fit">
     <link rel="stylesheet" href="styles/tour.css">
-    <link rel="stylesheet" href="styles/carousel.css?v=20261124-outfit-selection-1">
+    <link rel="stylesheet" href="styles/carousel.css?v=20261224-align">
     <link rel="stylesheet" href="styles/calendar.css">
     <link rel="stylesheet" href="styles/auth.css?v=20261113-settings-hub-1">
     <link rel="stylesheet" href="styles/weather.css?v=20261110-date-1">
     <link rel="stylesheet" href="styles/clothing.css?v=20261119-shoe-color-ui-2">
-    <link rel="stylesheet" href="styles/codini-chat.css?v=20261110-1">
+    <link rel="stylesheet" href="styles/codini-chat.css?v=20261224-codini">
     <link rel="stylesheet" href="styles/community.css?v=20261110-share-center-1">
     <link rel="stylesheet" href="styles/outfit-images.css?v=20261109-instant-1">
     <link rel="stylesheet" href="styles/motion-settings.css?v=20261113-shared-entrance-1">
@@ -333,14 +333,17 @@
             <h2 class="heading">오늘 뭐 입을까?</h2>
             <div class="sub">원하는 체감온도와 약속을 고르면 날씨에 맞춰 코디를 입혀볼게요.</div>
             <fieldset class="feel feel-range">
-                <legend>오늘 체감온도는 어느 단계인가요?</legend>
-                <div class="feel-current">체감온도 <strong id="feelLabel">2</strong></div><input id="feelSlider"
-                    class="feel-slider" type="range" min="0" max="4" step="0.01" value="1" aria-label="체감온도 1에서 5단계"
-                    oninput="updateFeelFromSlider()">
-                <div class="feel-ticks" aria-hidden="true">
-                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                <legend id="feelQuestion">평소 추위와 더위 중 어느 쪽을 더 많이 타나요?</legend>
+                <div class="feel-ticks">
+                    <button type="button" onclick="selectFeelLevel(0)"><b>1단계</b><i aria-hidden="true">🥶</i><span>추위를 많이 타요</span></button>
+                    <button type="button" onclick="selectFeelLevel(1)"><b>2단계</b><i aria-hidden="true">😰</i><span>추위를 조금 타요</span></button>
+                    <button type="button" onclick="selectFeelLevel(2)"><b>3단계</b><i aria-hidden="true">😊</i><span>보통이에요</span></button>
+                    <button type="button" onclick="selectFeelLevel(3)"><b>4단계</b><i aria-hidden="true">🥵</i><span>더위를 조금 타요</span></button>
+                    <button type="button" onclick="selectFeelLevel(4)"><b>5단계</b><i aria-hidden="true">🔥</i><span>더위를 많이 타요</span></button>
                 </div>
-                <div class="feel-end-labels"><span>추위를 많이 타요</span><span>더위를 많이 타요</span></div>
+                <input id="feelSlider" class="feel-slider" type="range" min="0" max="4" step="0.01" value="1"
+                    aria-labelledby="feelQuestion" aria-describedby="feelHint" oninput="updateFeelFromSlider()">
+                <div id="feelHint" aria-live="polite"></div>
                 <div class="feel-inputs" aria-hidden="true"><input type="radio" name="feel" value="매우 추워요"><input
                         type="radio" name="feel" value="쌀쌀해요" checked><input type="radio" name="feel"
                         value="괜찮아요"><input type="radio" name="feel" value="따뜻해요"><input type="radio" name="feel"
@@ -406,10 +409,10 @@
                 <div class="outfit-carousel" id="outfitCarousel" role="region" aria-roledescription="캐러셀"
                     aria-label="추천 코디 카드" tabindex="0">
                     <button type="button" class="outfit-arrow prev" id="outfitPrevious" onclick="moveOutfitCard(-1)"
-                        aria-label="이전 코디">‹</button>
+                        aria-label="이전 코디"></button>
                     <div class="outfits" id="outfits"></div>
                     <button type="button" class="outfit-arrow next" id="outfitNext" onclick="moveOutfitCard(1)"
-                        aria-label="다음 코디">›</button>
+                        aria-label="다음 코디"></button>
                     <div class="outfit-pagination" id="outfitPagination"></div>
                     <div class="outfit-count" id="outfitCount" aria-live="polite"></div>
                 </div>
@@ -575,7 +578,7 @@
             <p id="myPageNicknameStatus" role="status" aria-live="polite">커뮤니티에 공개되는 이름이에요.</p>
         </form>
         <dl class="mypage-stats"><div><dt>저장한 코디</dt><dd id="myPageOutfits"></dd></div><div><dt>나의 체감 온도</dt><dd id="myPageFeel"></dd></div></dl>
-<div class="mypage-links"><button type="button" onclick="myPageNavigate('character')">내 캐릭터 꾸미기 <span aria-hidden="true">→</span></button><button type="button" onclick="myPageNavigate('calendar')">코디 캘린더 보기 <span aria-hidden="true">→</span></button></div><button type="button" id="myPageGuestLogin" class="mypage-account" onclick="myPageAccountAction()">로그인 / 회원가입</button></section><section id="settingsPanel-display" data-settings-panel hidden aria-labelledby="settingsTitle-display"><button type="button" class="mypage-settings-back" onclick="showSettingsPanel('home')">← 설정으로</button><h3 id="settingsTitle-display" tabindex="-1">화면</h3>        <section class="mypage-settings" aria-labelledby="myPageSettingsTitle"><h3 id="myPageSettingsTitle">화면 설정</h3><label class="mypage-motion-toggle" for="disableAnimations"><span>애니메이션 끄기</span><input type="checkbox" id="disableAnimations" onchange="setAnimationsDisabled(this.checked)"></label><p>화면 전환과 움직이는 효과를 끕니다. 이 기기에 설정이 저장돼요.</p></section>
+<div class="mypage-links"><button type="button" onclick="myPageNavigate('character')">내 캐릭터 꾸미기 <span aria-hidden="true">→</span></button><button type="button" onclick="myPageNavigate('calendar')">코디 캘린더 보기 <span aria-hidden="true">→</span></button></div><button type="button" id="myPageGuestLogin" class="mypage-account" onclick="myPageAccountAction()">로그인 / 회원가입</button></section><section id="settingsPanel-display" data-settings-panel hidden aria-labelledby="settingsTitle-display"><button type="button" class="mypage-settings-back" onclick="showSettingsPanel('home')">← 설정으로</button><h3 id="settingsTitle-display" tabindex="-1">화면</h3>        <section class="mypage-settings" aria-labelledby="myPageSettingsTitle"><h3 id="myPageSettingsTitle">화면 설정</h3><label class="mypage-motion-toggle" for="disableAnimations"><span>애니메이션 끄기</span><input type="checkbox" id="disableAnimations" onchange="setAnimationsDisabled(this.checked)"></label><p>화면 전환과 움직이는 효과를 끕니다. 이 기기에 설정이 저장돼요.</p><label class="mypage-motion-toggle" for="hideCodini"><span>코디니 숨기기</span><input type="checkbox" id="hideCodini"></label></section>
 <div id="settingsLanguageMount"></div></section><section id="settingsPanel-notifications" data-settings-panel hidden aria-labelledby="settingsTitle-notifications"><button type="button" class="mypage-settings-back" onclick="showSettingsPanel('home')">← 설정으로</button><h3 id="settingsTitle-notifications" tabindex="-1">알림 설정</h3><section class="mypage-settings"><label class="mypage-motion-toggle" for="noticeBadgeEnabled"><span>읽지 않은 공지 표시</span><input type="checkbox" id="noticeBadgeEnabled" onchange="setNoticeBadgeEnabled(this.checked)"></label><p>공지사항 메뉴에 읽지 않은 공지 개수를 표시합니다. 이 기기에 설정이 저장돼요.</p><p>브라우저 푸시 알림이나 이메일은 발송하지 않습니다.</p></section></section><section id="settingsPanel-support" data-settings-panel hidden aria-labelledby="settingsTitle-support"><button type="button" class="mypage-settings-back" onclick="showSettingsPanel('home')">← 설정으로</button><h3 id="settingsTitle-support" tabindex="-1">고객 지원</h3><div class="mypage-links"><button type="button" onclick="closeMyPage(); showNotices()">공지사항 및 이용 안내 <span aria-hidden="true">→</span></button></div><section class="mypage-settings"><h3>자주 묻는 질문</h3><details><summary>저장한 코디는 어디서 보나요?</summary><p>마이페이지의 코디 캘린더 보기에서 확인할 수 있어요. 로그인하면 계정에 저장됩니다.</p></details><details><summary>비밀번호를 잊었어요.</summary><p>개인정보 및 보안에서 비밀번호 재설정 메일을 요청할 수 있어요. 소셜 로그인 계정은 해당 서비스에서 비밀번호를 변경해 주세요.</p></details><details><summary>탈퇴한 계정을 복구하고 싶어요.</summary><p>탈퇴 후 7일 안에 다시 로그인하면 계정이 자동 복구됩니다.</p></details></section></section><section id="settingsPanel-privacy" data-settings-panel hidden aria-labelledby="settingsTitle-privacy"><button type="button" class="mypage-settings-back" onclick="showSettingsPanel('home')">← 설정으로</button><h3 id="settingsTitle-privacy" tabindex="-1">개인정보 및 보안</h3><div class="mypage-links"><button type="button" onclick="closeMyPage(); openEmailAuth('resetPasswordView', true)">비밀번호 재설정 <span aria-hidden="true">→</span></button></div><section class="mypage-settings"><h3>내 데이터 안내</h3><p>로그인하면 저장한 코디와 캐릭터 설정이 계정에 연결됩니다. 커뮤니티에 작성한 게시물과 댓글은 다른 사용자에게 공개됩니다.</p><p>소셜 로그인 계정의 비밀번호는 해당 서비스에서 변경해 주세요.</p></section>            <section class="mypage-settings"><h3>로그아웃</h3><p>이 기기에서 로그아웃합니다. 저장한 코디는 계정에 유지돼요.</p><button type="button" id="myPageAccountAction" class="mypage-account" onclick="myPageAccountAction()">로그아웃</button></section>
         <section id="myPageWithdrawal" class="mypage-settings" hidden><h3>계정 탈퇴</h3><button type="button" id="myPageWithdraw" class="mypage-account" onclick="withdrawAccount()">계정 탈퇴</button><p>탈퇴 후 7일 안에 다시 로그인하면 계정이 자동 복구됩니다. 7일이 지나면 계정과 저장한 코디, 커뮤니티 게시물 및 댓글이 영구 삭제됩니다.</p></section>
 </section>    </dialog>
@@ -611,10 +614,10 @@
         </aside>
     </div>
 
-    <script src="scripts/i18n.js?v=20261127-guest-toast-1"></script>
+    <script src="scripts/i18n.js?v=20261224-style"></script>
     <script src="scripts/onboarding-layout.js?v=20261112-responsive-fit-1"></script>
     <script src="scripts/state.js"></script>
-    <script src="scripts/clothing.js?v=20261124-variety-2"></script>
+    <script src="scripts/clothing.js?v=20261224-feel"></script>
     <script src="scripts/config.js?v=20261110-ai-off-1"></script>
     <script src="scripts/auth.js?v=20261113-settings-hub-1"></script>
     <script src="scripts/auth-forms.js?v=20261222-reset-back"></script>
@@ -625,7 +628,7 @@
     <script src="scripts/weather.js"></script>
     <script src="scripts/weather-region-data.js"></script>
     <script src="scripts/weather-regions.js"></script>
-    <script src="scripts/outfit-planner.js?v=20261127-outfit-reasons-1"></script><script src="scripts/recommendations.js?v=20261127-outfit-reasons-1"></script>
+    <script src="scripts/outfit-planner.js?v=20261224-style"></script><script src="scripts/recommendations.js?v=20261224-style"></script>
     <script src="scripts/avatar.js?v=20261124-shorts-2"></script>
     <script src="scripts/outfit-images.js?v=20261110-ai-off-1"></script>
     <script src="scripts/calendar.js?v=20261105-2"></script>
@@ -638,7 +641,7 @@
     <script src="scripts/community-moderation.js?v=20261110-1"></script>
     <script src="scripts/community.js?v=20261127-guest-toast-1"></script>
     <script src="scripts/mypage.js?v=20261113-settings-hub-1"></script>
-    <script src="scripts/codini-chat.js?v=20261124-weather-3"></script>
+    <script src="scripts/codini-chat.js?v=20261224-codini"></script>
     <script src="scripts/notices-data.js?v=20261110-1"></script><script src="scripts/notices.js?v=20261113-settings-hub-1"></script>
     <script src="scripts/admin.js?v=20261110-1"></script>
     <script src="scripts/init.js?v=20261109-community-1"></script>
