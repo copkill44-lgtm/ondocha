@@ -115,20 +115,20 @@ function generateRecommendations(aiRecommendations) {
             }
         })
     }
-    const firstTopColor = outfitWearColor(looks[0], 0, true);
-    const topColors = [firstTopColor, ...OUTFIT_TOP_COLORS.filter(color => color !== firstTopColor.toLowerCase())];
+    const bottomColor = clothingPreferences.category?.color;
     looks.forEach((look, index) => {
-        if (/데님|청바지/.test(look.bottom?.[0] || '')) {
-            const denimColor = clothingPreferences.category?.color;
-            look.denimColor = ['화이트','블랙','파랑'].includes(denimColor) ? denimColor : '파랑';
+        if (/데님|청바지/.test(look.bottom?.[0] || '') && ['화이트','블랙','파랑'].includes(bottomColor)) {
+            look.denimColor = bottomColor;
+        } else if (bottomColor && bottomColor !== '상관없음') {
+            look.lowerColor = clothingPreviewColor('category');
         }
-        look.wearColor = topColors[index];
+        look.wearColor = outfitWearColor(look, index, true);
         const shoeColor = outfitShoeColor(look, index, true);
         look.shoeColor = shoeColor.hex;
         look.shoeColorName = shoeColor.name;
         look.outerwear = recommendationOuterwear(input, index);
         if (look.outerwear) {
-            const outerColor = outfitOuterwearColor(look, index);
+            const outerColor = outfitOuterwearColor(look, index, true);
             look.outerwearColor = outerColor.hex;
             look.outerwearColorName = outerColor.name;
         }

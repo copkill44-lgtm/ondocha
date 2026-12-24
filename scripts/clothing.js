@@ -347,7 +347,41 @@ function syncShoeColorControls(group) {
  panel.querySelectorAll('input[name="shoeColor"]').forEach(input => input.checked = input.value === choice);
  if (isClothingHex(color)) $('shoeCustomColor').value = color;
 }
+const outerColorPalette = {...shoeColorPalette, ...clothingColorPalette};
+function syncOuterColorControls(group) {
+    const panel = $('outerColorSettings');
+    panel.hidden = group !== 'topCategory';
+    if (panel.hidden) return;
+    const custom = panel.querySelector('.shoe-color-custom');
+    if (!panel.querySelector('[data-preset]')) {
+        for (const [name, hex] of Object.entries(outerColorPalette)) {
+            const label = document.createElement('label');
+            label.className = 'shoe-color-choice';
+            label.dataset.preset = name;
+            label.style.setProperty('--swatch', hex);
+            label.innerHTML = '<input type="radio" name="outerColor"><i aria-hidden="true"></i><span></span>';
+            label.querySelector('input').value = name;
+            label.querySelector('span').textContent = name;
+            custom.before(label);
+        }
+    }
+    const color = clothingPreferences.outerCategory?.color || 'auto';
+    const choice = isClothingHex(color) ? 'custom' : color;
+    panel.querySelectorAll('[name="outerColor"]').forEach(input => input.checked = input.value === choice);
+    if (choice === 'custom') $('outerCustomColor').value = color;
+    custom.querySelector('i').style.background = choice === 'custom' ? color : '';
+}
+$('outerColorSettings').addEventListener('change', event => {
+    event.stopPropagation();
+    const color = event.target.value === 'custom' ? $('outerCustomColor').value : event.target.value;
+    clothingPreferences.outerCategory = {color};
+    localStorage.setItem('clothing-preferences', JSON.stringify(clothingPreferences));
+    syncOuterColorControls('topCategory');
+});
+$('outerColorSettings').querySelector('[value="custom"]').onclick = () => $('outerCustomColor').click();
+
 function renderClothingColorOptions(group){
+ syncOuterColorControls(group);
  syncShoeColorControls(group);
  const container=document.querySelector('#categoryModal .color-options');
  const denim = group === 'category' && /데님|청바지/.test(selectedClothingValues('category')[0] || '');

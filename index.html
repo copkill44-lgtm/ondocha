@@ -10,7 +10,7 @@
     <script src="scripts/motion-settings.js?v=20261110-1"></script>
     <script>document.documentElement.classList.add('auth-checking');</script>
     <link rel="stylesheet" href="styles/base.css?v=20261224-align">
-    <link rel="stylesheet" href="styles/components.css?v=20261224-feel">
+    <link rel="stylesheet" href="styles/components.css?v=20261224-outer">
     <link rel="stylesheet" href="styles/onboarding.css?v=20261127-login-button-fit-1">
     <link rel="stylesheet" href="styles/character.css?v=20261224-fit">
     <link rel="stylesheet" href="styles/tour.css">
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="styles/calendar.css">
     <link rel="stylesheet" href="styles/auth.css?v=20261113-settings-hub-1">
     <link rel="stylesheet" href="styles/weather.css?v=20261110-date-1">
-    <link rel="stylesheet" href="styles/clothing.css?v=20261119-shoe-color-ui-2">
+    <link rel="stylesheet" href="styles/clothing.css?v=20261224-outer">
     <link rel="stylesheet" href="styles/codini-chat.css?v=20261224-codini">
     <link rel="stylesheet" href="styles/community.css?v=20261110-share-center-1">
     <link rel="stylesheet" href="styles/outfit-images.css?v=20261109-instant-1">
@@ -509,6 +509,14 @@
                     <div class="category-list" id="topCategoryList"></div>
                     <div class="category-list" id="categoryList"></div>
                     <div class="category-list" id="accessoryCategoryList"></div>
+                    <fieldset id="outerColorSettings" class="preference-group" hidden>
+                        <legend>겉옷 색상</legend>
+                        <div class="shoe-color-options">
+                            <label class="shoe-color-auto"><input type="radio" name="outerColor" value="auto" checked><span>코디에 어울리게</span></label>
+                            <label class="shoe-color-choice shoe-color-custom"><input type="radio" name="outerColor" value="custom"><i aria-hidden="true"></i><span>직접 고르기</span></label>
+                        </div>
+                        <input id="outerCustomColor" type="color" value="#354564" hidden>
+                    </fieldset>
                     <fieldset id="shoeColorSettings" class="preference-group" hidden>
                         <legend>신발 색깔</legend>
                         <div class="shoe-color-options">
@@ -614,10 +622,10 @@
         </aside>
     </div>
 
-    <script src="scripts/i18n.js?v=20261224-style"></script>
+    <script src="scripts/i18n.js?v=20261224-outer"></script>
     <script src="scripts/onboarding-layout.js?v=20261112-responsive-fit-1"></script>
     <script src="scripts/state.js"></script>
-    <script src="scripts/clothing.js?v=20261224-feel"></script>
+    <script src="scripts/clothing.js?v=20261224-outer"></script>
     <script src="scripts/config.js?v=20261110-ai-off-1"></script>
     <script src="scripts/auth.js?v=20261113-settings-hub-1"></script>
     <script src="scripts/auth-forms.js?v=20261222-reset-back"></script>
@@ -628,8 +636,8 @@
     <script src="scripts/weather.js"></script>
     <script src="scripts/weather-region-data.js"></script>
     <script src="scripts/weather-regions.js"></script>
-    <script src="scripts/outfit-planner.js?v=20261224-style"></script><script src="scripts/recommendations.js?v=20261224-style"></script>
-    <script src="scripts/avatar.js?v=20261124-shorts-2"></script>
+    <script src="scripts/outfit-planner.js?v=20261224-outer"></script><script src="scripts/recommendations.js?v=20261224-outer"></script>
+    <script src="scripts/avatar.js?v=20261224-outer"></script>
     <script src="scripts/outfit-images.js?v=20261110-ai-off-1"></script>
     <script src="scripts/calendar.js?v=20261105-2"></script>
     <script src="scripts/transitions.js?v=20261113-shared-entrance-1"></script>

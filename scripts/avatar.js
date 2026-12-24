@@ -63,6 +63,14 @@ function outfitWearMarkup(layer, color) {
 }
 function outfitDenimMarkup(layer, color) {
     const image = '<image href="assets/images/wear/' + layer.file + '" x="0" y="0" width="896" height="1792"';
+    if (isClothingHex(color)) {
+        const id = 'denim-tint-' + (++wearFilterSequence);
+        const rows = [1, 3, 5].map(i => {
+            const channel = parseInt(color.slice(i, i + 2), 16) / 255;
+            return [.2126 * channel, .7152 * channel, .0722 * channel, 0, 0].join(' ');
+        });
+        return '<defs><filter id="' + id + '" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="' + rows.join(' ') + ' 0 0 0 1 0"/></filter></defs>' + image + ' filter="url(#' + id + ')"/>';
+    }
     if (!['화이트', '블랙'].includes(color)) return image + '/>';
     const id = 'denim-tint-' + (++wearFilterSequence);
     const scale = color === '화이트' ? .6 : .24;
@@ -90,7 +98,7 @@ function outfitShoeColor(outfit, index, usePreferences = false) {
     const warm = r > b + 20 && r > g;
     const denim = /데님|청바지/.test(outfit.bottom?.[0] || '');
     const lightNeutral = brightness >= 205 && Math.max(r,g,b) - Math.min(r,g,b) <= 65;
-    const lower = OUTFIT_LOWER_COLORS[Math.abs(Number(index) || 0) % OUTFIT_LOWER_COLORS.length];
+    const lower = isClothingHex(outfit.lowerColor) ? outfit.lowerColor : OUTFIT_LOWER_COLORS[Math.abs(Number(index) || 0) % OUTFIT_LOWER_COLORS.length];
     const [lr,lg,lb] = [1,3,5].map(i=>parseInt(lower.slice(i,i+2),16));
     const blueBottom = denim ? !['화이트','블랙'].includes(outfit.denimColor) : lb > lr + 12 && lb > lg;
     const name = lightNeutral && blueBottom ? '탄색' : denim ? (warm && brightness > 140 ? '탄색' : '화이트') : brightness < 105 ? '화이트' : warm ? '크림' : '블랙';
@@ -100,8 +108,11 @@ function outfitShoeMarkup(file, color) {
     // Multiplication retains the original photograph's shading and transparency.
     return outfitWearMarkup({file,x:0,y:0,width:896,height:1792},color);
 }
-function outfitOuterwearColor(outfit, index) {
+function outfitOuterwearColor(outfit, index, usePreferences = false) {
     if (isClothingHex(outfit.outerwearColor)) return {name:outfit.outerwearColorName || '겉옷',hex:outfit.outerwearColor};
+    const preference = usePreferences ? clothingPreferences.outerCategory?.color : null;
+    if (isClothingHex(preference)) return {name:'직접 고른 색상', hex:preference};
+    if (Object.hasOwn(outerColorPalette, preference)) return {name:preference, hex:outerColorPalette[preference]};
     const top = outfitWearColor(outfit, index);
     const [r,g,b] = [1,3,5].map(i=>parseInt(top.slice(i,i+2),16));
     const brightness = .2126*r + .7152*g + .0722*b;
@@ -122,7 +133,7 @@ function renderOutfitAvatar(outfit, index, config = characterConfig) {
     const layers = characterImageLayers(config);
     const lowerPalette = OUTFIT_LOWER_COLORS;
     const variant = Math.abs(Number(index) || 0) % 4;
-    const color = outfitWearColor(outfit, index), lowerColor = lowerPalette[variant];
+    const color = outfitWearColor(outfit, index), lowerColor = isClothingHex(outfit.lowerColor) ? outfit.lowerColor : lowerPalette[variant];
     const lowerName = String(outfit.bottom?.[0] || '');
     const short = /짧은|쇼츠|반바지|버뮤다|치마바지/.test(lowerName);
     const skirt = /치마|스커트/.test(lowerName) && !/치마바지/.test(lowerName);
@@ -131,7 +142,7 @@ function renderOutfitAvatar(outfit, index, config = characterConfig) {
     const shoeLayer = outfitShoeWearLayer(outfit.shoes?.[0]);
     const shoes = shoeLayer ? outfitShoeMarkup(shoeLayer, outfitShoeColor(outfit, index).hex) : '';
     const bottomWear = outfit.onepiece ? null : outfitBottomWearLayer(lowerName);
-    const bottom = bottomWear ? (bottomWear.denim ? outfitDenimMarkup(bottomWear, outfit.denimColor || '파랑') : outfitWearMarkup(bottomWear, lowerColor)) : outfit.onepiece || skirt
+    const bottom = bottomWear ? (bottomWear.denim ? outfitDenimMarkup(bottomWear, outfit.denimColor || outfit.lowerColor || '파랑') : outfitWearMarkup(bottomWear, lowerColor)) : outfit.onepiece || skirt
         ? '<path d="M280 1176H575L628 ' + (short ? 1350 : 1460) + 'Q440 ' + (short ? 1380 : 1490) + ' 238 ' + (short ? 1350 : 1460) + 'Z" fill="' + (outfit.onepiece ? color : lowerColor) + '" stroke="#ffffffa6" stroke-width="7"/>'
         : '<path d="M280 1185H585L582 ' + (short ? 1320 : 1520) + 'L456 ' + (short ? 1320 : 1520) + 'L442 1265L429 ' + (short ? 1320 : 1520) + 'H292Z" fill="' + lowerColor + '" stroke="#ffffffa6" stroke-width="7" stroke-linejoin="round"/>';
     return '<svg viewBox="0 0 896 1792" role="img" aria-label="내 캐릭터의 추천 코디"><image href="' + layers.body + '" width="896" height="1792"/>' + shoes + bottom + top + outfitOuterwearMarkup(outfit.outerwear, outfitOuterwearColor(outfit, index).hex) + '<image href="' + layers.face + '" width="896" height="1792"/><image href="' + layers.hair + '" width="896" height="1792"/></svg>';

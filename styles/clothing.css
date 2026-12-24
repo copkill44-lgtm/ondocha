@@ -148,8 +148,8 @@
 #categoryModal #accessoryCategoryList .sleeve-choice { padding: 9px 16px; }
 
 /* Shoe swatches follow the clothing editor's soft blue selection style. */
-#categoryModal #shoeColorSettings[hidden] { display: none; }
-#categoryModal #shoeColorSettings { display: block; margin-top: 12px; }
+#categoryModal :is(#shoeColorSettings, #outerColorSettings)[hidden] { display: none; }
+#categoryModal :is(#shoeColorSettings, #outerColorSettings) { display: block; margin-top: 12px; }
 #categoryModal .shoe-color-options { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; }
 #categoryModal .shoe-color-options label { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 46px; padding: 7px 5px; border: 1px solid transparent; border-radius: 12px; color: #6a7f9e; font-size: 11px; cursor: pointer; }
 #categoryModal .shoe-color-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }

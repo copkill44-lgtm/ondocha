@@ -266,6 +266,7 @@ STEP 1 · 나만의 캐릭터|STEP 1 · Your character
 맨투맨|Sweatshirt
 후드티|Hoodie
 민소매|Sleeveless
+겉옷 색상|Outerwear color
 겉옷|Outerwear
 바람막이|Windbreaker
 가디건|Cardigan
