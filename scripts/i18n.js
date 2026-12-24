@@ -8,7 +8,7 @@ const UI_TRANSLATIONS = Object.fromEntries(`
 ← 설정으로|← Back to settings
 설정 닫기|Close settings
 읽지 않은 공지 표시|Unread notice badge
-공지사항 메뉴에 읽지 않은 공지 개수를 표시합니다. 이 기기에 설정이 저장돼요.|Show unread counts in the Notices menu. This preference is saved on this device.
+공지사항 메뉴에 읽지 않은 공지 개수를 표시합니다. 로그인하면 계정별로 저장돼요.|Show unread counts in the Notices menu. Saved per account when signed in.
 브라우저 푸시 알림이나 이메일은 발송하지 않습니다.|This does not send browser push notifications or emails.
 공지사항 및 이용 안내|Notices and guides
 자주 묻는 질문|Frequently asked questions
@@ -233,7 +233,7 @@ STEP 1 · 나만의 캐릭터|STEP 1 · Your character
 나의 체감 온도|My comfort level
 화면 설정|Display settings
 애니메이션 끄기|Reduce animations
-화면 전환과 움직이는 효과를 끕니다. 이 기기에 설정이 저장돼요.|Turn off motion effects. Saved on this device.
+화면 전환과 움직이는 효과를 끕니다. 로그인하면 계정별로 저장돼요.|Turn off motion effects. Saved per account when signed in.
 내 캐릭터 꾸미기|Edit my character
 코디 캘린더 보기|Open outfit calendar
 로그인 / 회원가입|Log in / Sign up
@@ -366,7 +366,7 @@ AI가 날씨와 선택 조건을 반영했어요.|AI considered your weather and
 한국어|한국어
 English|English
 언어|Language
-이 기기에 언어 설정이 저장돼요.|Your language is saved on this device.
+로그인하면 언어 설정이 계정별로 저장돼요.|Your language is saved per account when signed in.
 `.trim().split('\n').map(line => { const at=line.indexOf('|');return [line.slice(0,at),line.slice(at+1)]; }));
 Object.assign(UI_TRANSLATIONS, {
  '관리자':'Administrator','공지 작성':'New notice','공지 수정':'Edit notice','수정':'Edit','제목':'Title','내용':'Body','영어 내용 (선택)':'English version (optional)','분류':'Category','중요 공지':'Pinned notice','닫기':'Close',
@@ -439,7 +439,7 @@ function setUiLanguage(language) {
     window.dispatchEvent(new CustomEvent('ondocha-language-change',{detail:uiLanguage}));
 }
 function mountLanguageSettings() {
-    const setting=document.createElement('section');setting.className='mypage-settings';setting.innerHTML='<label class="language-setting">언어 <select data-language-select onchange="setUiLanguage(this.value)"><option value="ko">한국어</option><option value="en">English</option></select></label><p>이 기기에 언어 설정이 저장돼요.</p>';
+    const setting=document.createElement('section');setting.className='mypage-settings';setting.innerHTML='<label class="language-setting">언어 <select data-language-select onchange="setUiLanguage(this.value)"><option value="ko">한국어</option><option value="en">English</option></select></label><p>로그인하면 언어 설정이 계정별로 저장돼요.</p>';
     document.getElementById('settingsLanguageMount').append(setting);
     const pages=[['Find your comfort','Outfit ideas that fit how you feel.'],['Make it your own','Choose clothes, colors and styles you love.'],['Dress for your day','Weather, plans and your comfort, all considered.']];
     document.querySelectorAll('#onboarding .onboarding-slide').forEach((slide,i)=>{

@@ -113,6 +113,21 @@ class EmailAuthTests(unittest.TestCase):
  def test_account_change_cannot_upload_previous_account_data(self):
   result=self.run_js("localStorage.setItem('codini-data-owner','old-account');localStorage.setItem('ootd-events','{\"private\":\"old\"}');await processAuthUser(user);return [events,calls.saved.data,localStorage.getItem('codini-data-owner')];")
   self.assertEqual(result[0],{});self.assertNotIn('ootd-events',result[1]);self.assertEqual(result[2],'account-a')
+ def test_settings_are_isolated_when_switching_accounts(self):
+  result=self.run_js("""
+   const settings={'ondocha-language':'en','ondocha-motion-preference':'off','codini-chat-hidden':'1','ondocha-notice-badge':'off','ondocha-notices-read':'["one"]','weather-mode':'manual','clothing-preferences':'{}'};
+   remoteRow={data:settings};
+   await processAuthUser(user);
+   await saveCloudState();
+   const saved=calls.saved.data;
+   remoteRow=null;
+   await processAuthUser({id:'account-b'});
+   const clean=Object.keys(settings).every(key=>localStorage.getItem(key)===null && !(key in calls.saved.data));
+   remoteRow={data:saved};
+   await processAuthUser(user);
+   return [clean,Object.entries(settings).every(([key,value])=>localStorage.getItem(key)===value)];
+  """)
+  self.assertEqual(result,[True,True])
  def test_cloud_read_failure_blocks_upload(self):
   result=self.run_js("cloudError={code:'42501'};await processAuthUser(user);await saveCloudState();return [authDataReady,calls.save];")
   self.assertEqual(result,[False,0])

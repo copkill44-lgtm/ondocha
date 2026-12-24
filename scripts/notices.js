@@ -1,8 +1,12 @@
-// Notices are published with the site. Read markers belong only to this device.
+// Notices are published with the site. Read markers are restored with account preferences.
 let siteNotices = [...ONDOCHA_NOTICES], noticeLoadRequest=0, noticeDatabaseReady=false, noticeWriting=false;
 const NOTICE_READ_KEY = 'ondocha-notices-read';
-let noticeReadIds = new Set();
+let noticeReadIds;
+function restoreNoticeReadState() {
+    noticeReadIds = new Set();
 try { const stored=JSON.parse(localStorage.getItem(NOTICE_READ_KEY)||'[]');if(Array.isArray(stored))noticeReadIds=new Set(stored.filter(id=>typeof id==='string').slice(-300)); } catch {}
+}
+restoreNoticeReadState();
 function noticeLanguage() { return typeof uiLanguage==='string'&&uiLanguage==='en'?'en':'ko'; }
 function noticeText(ko,en) { return noticeLanguage()==='en'?en:ko; }
 function noticeNode(tag,cls,text) { const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node; }

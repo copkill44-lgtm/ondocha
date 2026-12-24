@@ -139,6 +139,11 @@ function mountCodiniChat(){
   const overlays=['welcome','onboarding','accountFlow','characterSetup','characterPraise'];
   root.hidden=preference.checked||getComputedStyle(document.getElementById('app')).display==='none'||overlays.some(id=>{const n=document.getElementById(id);return n&&getComputedStyle(n).display!=='none'&&n.getAttribute('aria-hidden')!=='true';});
  };
+ window.addEventListener('ondocha-settings-restored',()=>{
+  preference.checked=localStorage.getItem(key)==='1';
+  if(!document.getElementById('codiniChatPanel').hidden)toggleCodiniChat(false);
+  visibility();
+ });
  const observer=new MutationObserver(visibility);
  ['app','welcome','onboarding','accountFlow','characterSetup','characterPraise'].forEach(id=>{const n=document.getElementById(id);if(n)observer.observe(n,{attributes:true,attributeFilter:['style','class','aria-hidden']});});
  visibility();resetCodiniChat();

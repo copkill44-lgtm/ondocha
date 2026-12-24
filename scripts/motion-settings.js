@@ -1,4 +1,4 @@
-// This preference belongs to the browser, so it also works for guests.
+// Read the local preference until the signed-in account finishes loading.
 const MOTION_PREFERENCE_KEY='ondocha-motion-preference';
 let motionPreference=null;
 try{motionPreference=localStorage.getItem(MOTION_PREFERENCE_KEY);}catch{}

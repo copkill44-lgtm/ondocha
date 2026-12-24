@@ -1,4 +1,19 @@
 // init.js — Initialize after all feature scripts are loaded
+function restoreAccountPreferences() {
+    motionPreference = localStorage.getItem(MOTION_PREFERENCE_KEY);
+    applyMotionPreference();
+    setUiLanguage(localStorage.getItem('ondocha-language') || 'ko');
+    restoreNoticeReadState();
+    $('noticeBadgeEnabled').checked = noticeBadgeEnabled();
+    updateNoticeBadge();
+    window.dispatchEvent(new Event('ondocha-settings-restored'));
+    $('topCategoryValue').textContent = uiText('상의 추천받기');
+    $('categoryValue').textContent = uiText('하의 추천받기');
+    $('accessoryCategoryValue').textContent = uiText('선택 안 함');
+    initWeatherRegions();
+    locate();
+}
+
 // Authentication must start even if an unrelated form or weather widget fails.
 authInitialization = initSupabaseAuth().finally(() => {
     document.documentElement.classList.remove('auth-checking');

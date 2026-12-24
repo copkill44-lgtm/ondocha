@@ -1,7 +1,9 @@
 // Email/password authentication and per-user cloud synchronization.
 const SUPABASE_URL = ONDOCHA_CONFIG.supabaseUrl;
 const SUPABASE_PUBLISHABLE_KEY = ONDOCHA_CONFIG.supabasePublishableKey;
-const CLOUD_DATA_KEYS = ["ootd-events", "codini-character", "feel-level", "custom-clothing-types", "custom-top-types", "custom-accessory-types", "clothing-preferences", "weather-city", "weather-region", "codini-account-tour-seen"];
+const CLOUD_DATA_KEYS = ["ootd-events", "codini-character", "feel-level", "custom-clothing-types", "custom-top-types", "custom-accessory-types", "clothing-preferences", "weather-city", "weather-region", "codini-account-tour-seen",
+    "weather-mode", "ondocha-language", "ondocha-motion-preference", "codini-chat-hidden",
+    "ondocha-notice-badge", "ondocha-notices-read"];
 let supabaseClient = null,
     currentAuthUser = null,
     cloudSaveTimer = null;
@@ -41,6 +43,7 @@ function localAppData() {
 
 async function saveCloudState() {
     if (!supabaseClient || !currentAuthUser || !authDataReady || suspendCloudSync) return;
+    if (localStorage.getItem('codini-data-owner') !== currentAuthUser.id) return;
     const {
         error
     } = await supabaseClient.from('user_app_data').upsert({
@@ -89,7 +92,9 @@ function restoreAccountState() {
     customAccessoryCategories = read('custom-accessory-types', []);
     categoryOptions = [...baseCategories, ...customCategories];
     clothingPreferences = read('clothing-preferences', {});
+    document.querySelectorAll('#categoryModal .category-list input:checked').forEach(input => input.checked = false);
     renderCategoryChoices();
+    if (typeof restoreAccountPreferences === 'function') restoreAccountPreferences();
     const feels = ['매우 추워요', '쌀쌀해요', '괜찮아요', '따뜻해요', '더워요'];
     const level = feels.indexOf(localStorage.getItem('feel-level'));
     document.getElementById('feelSlider').value = level < 0 ? 1 : level;
@@ -127,6 +132,7 @@ async function synchronizeAuthUser(user) {
     }
     if (accountWithdrawalBusy) return;
     const { data: accountState, error: accountError } = await supabaseClient.rpc('restore_withdrawn_account');
+    if (processingAuthId !== user.id) return;
     if (accountError) throw accountError;
     if (accountState === 'expired') {
         await supabaseClient.auth.signOut({ scope: 'local' });
@@ -139,7 +145,7 @@ async function synchronizeAuthUser(user) {
     setAccountUi(user);
     suspendCloudSync = true;
     const owner = localStorage.getItem('codini-data-owner');
-    if (owner && owner !== user.id) CLOUD_DATA_KEYS.forEach(key => localStorage.removeItem(key));
+    if (owner !== user.id) CLOUD_DATA_KEYS.forEach(key => localStorage.removeItem(key));
     // Claim the local cache before loading so a failed load cannot be imported by another account.
     localStorage.setItem('codini-data-owner', user.id);
     try {
@@ -148,7 +154,7 @@ async function synchronizeAuthUser(user) {
             error
         } = await supabaseClient.from('user_app_data').select('data').eq('user_id', user.id).maybeSingle();
         if (error) throw error;
-        if (currentAuthUser?.id !== user.id) return;
+        if (currentAuthUser?.id !== user.id || processingAuthId !== user.id || localStorage.getItem('codini-data-owner') !== user.id) return;
         accountNeedsCharacterSetup = !data?.data?.['codini-character'];
         if (accountNeedsCharacterSetup) localStorage.removeItem('codini-character');
         if (data?.data && typeof data.data === 'object') {
@@ -163,11 +169,14 @@ async function synchronizeAuthUser(user) {
         suspendCloudSync = false;
         if (!data) await saveCloudState();
     } catch {
-        if (currentAuthUser?.id === user.id) restoreAccountState();
+        if (currentAuthUser?.id !== user.id || processingAuthId !== user.id) return;
+        restoreAccountState();
         toast('로그인했지만 저장한 코디를 연결하지 못했어요. 연결 후 다시 로그인해 주세요.');
     } finally {
-        suspendCloudSync = false;
-        if (processingAuthId === user.id) processingAuthId = null;
+        if (processingAuthId === user.id) {
+            suspendCloudSync = false;
+            processingAuthId = null;
+        }
     }
 }
 
